@@ -1,0 +1,347 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Editable Animation Video</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial;
+    }
+
+    #slider {
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+      background: black;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    #label {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 28px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<img id="slider">
+<div id="label"></div>
+
+<script>
+
+// ⭐ YAHAN SE TUM IMAGE CHANGE KAR SAKTE HO
+let data = [
+  {
+    img: "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
+    name: "Laptop"
+  },
+  {
+    img: "https://cdn-icons-png.flaticon.com/512/2983/2983788.png",
+    name: "Computer"
+  },
+  {
+    img: "https://cdn-icons-png.flaticon.com/512/1041/1041913.png",
+    name: "Smart TV"
+  },
+  {
+    img: "https://cdn-icons-png.flaticon.com/512/741/741407.png",
+    name: "Car"
+  },
+  {
+    img: "https://cdn-icons-png.flaticon.com/512/3079/3079165.png",
+    name: "Mobile"
+  },
+  {
+    img: "https://cdn-icons-png.flaticon.com/512/1995/1995574.png",
+    name: "Tablet"
+  }
+];
+
+let i = 0;
+
+// first load
+document.getElementById("slider").src = data[0].img;
+document.getElementById("label").innerText = data[0].name;
+
+setInterval(() => {
+  let slider = document.getElementById("slider");
+  let label = document.getElementById("label");
+
+  slider.style.opacity = 0;
+
+  setTimeout(() => {
+    i = (i + 1) % data.length;
+    slider.src = data[i].img;
+    label.innerText = data[i].name;
+    slider.style.opacity = 1;
+  }, 300);
+
+}, 1200); // speed control (fast/slow yahin change karo)
+
+</script>
+
+</body>
+</html> -->
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Animation Video</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+
+    img {
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+    }
+
+    #text {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<img id="img" src="">
+<div id="text"></div>
+
+<script>
+
+// 👇 YAHAN TUM IMAGES CHANGE KAR SAKTE HO
+let images = [
+  "https://cdn-icons-png.flaticon.com/512/1041/1041916.png", // Laptop
+  "https://cdn-icons-png.flaticon.com/512/2983/2983788.png", // Computer
+  "https://cdn-icons-png.flaticon.com/512/1041/1041913.png", // TV
+  "https://cdn-icons-png.flaticon.com/512/741/741407.png", // Car
+  "https://cdn-icons-png.flaticon.com/512/3079/3079165.png" // Mobile
+];
+
+let names = ["Laptop","Computer","Smart TV","Car","Mobile"];
+
+let i = 0;
+
+function change() {
+  document.getElementById("img").src = images[i];
+  document.getElementById("text").innerText = names[i];
+
+  i++;
+  if(i >= images.length) i = 0;
+}
+
+// start first
+change();
+
+// speed (1 second)
+setInterval(change, 1000);
+
+</script>
+
+</body>
+</html> -->
+<!-- 
+ <!DOCTYPE html>
+<html>
+<head>
+  <title>Left Right Animation</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+
+    .box {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    img {
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+      position: absolute;
+      transition: transform 0.6s ease;
+    }
+
+    #text {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <img id="img">
+  <div id="text"></div>
+</div>
+
+<script>
+
+let data = [
+  "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
+  "https://cdn-icons-png.flaticon.com/512/2983/2983788.png",
+  "https://cdn-icons-png.flaticon.com/512/1041/1041913.png",
+  "https://cdn-icons-png.flaticon.com/512/741/741407.png"
+];
+
+let names = ["Laptop","Computer","Smart TV","Car"];
+
+let i = 0;
+let direction = "left";
+
+function change() {
+  let img = document.getElementById("img");
+  let text = document.getElementById("text");
+
+  // 👉 start outside screen
+  if(direction === "left") {
+    img.style.transform = "translateX(-100%)";
+  } else {
+    img.style.transform = "translateX(100%)";
+  }
+
+  setTimeout(() => {
+    img.src = data[i];
+    text.innerText = names[i];
+
+    // 👉 center pe aana
+    img.style.transform = "translateX(0)";
+  }, 300);
+
+  i++;
+  if(i >= data.length) i = 0;
+
+  // direction change
+  direction = (direction === "left") ? "right" : "left";
+}
+
+// start
+change();
+setInterval(change, 1500);
+
+</script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3 Image Animation</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial;
+    }
+
+    .box {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    img {
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+      position: absolute;
+      transition: transform 0.6s ease;
+    }
+
+    #text {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 30px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <img id="img">
+  <div id="text"></div>
+</div>
+
+<script>
+
+let images = [
+  "https://cdn-icons-png.flaticon.com/512/1041/1041916.png", // Laptop
+  "https://cdn-icons-png.flaticon.com/512/2983/2983788.png", // Computer
+  "https://cdn-icons-png.flaticon.com/512/1041/1041913.png"  // TV
+];
+
+let names = ["Laptop", "Computer", "Smart TV"];
+
+let i = 0;
+let direction = "left";
+
+function change() {
+  let img = document.getElementById("img");
+  let text = document.getElementById("text");
+
+  // move out
+  if(direction === "left") {
+    img.style.transform = "translateX(-100%)";
+  } else {
+    img.style.transform = "translateX(100%)";
+  }
+
+  setTimeout(() => {
+    img.src = images[i];
+    text.innerText = names[i];
+
+    img.style.transform = "translateX(0)";
+  }, 300);
+
+  i++;
+  if(i >= images.length) i = 0;
+
+  direction = (direction === "left") ? "right" : "left";
+}
+
+// start
+change();
+setInterval(change, 1500);
+
+</script>
+
+</body>
+</html>

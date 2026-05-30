@@ -1,0 +1,154 @@
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Animation</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+    }
+
+    img {
+      width: 100%;
+      height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body>
+
+<img id="slider" src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png">
+
+<script>
+
+let images = [
+  "https://cdn-icons-png.flaticon.com/512/1041/1041916.png",
+  "https://cdn-icons-png.flaticon.com/512/179/179386.png",
+  "https://cdn-icons-png.flaticon.com/512/1041/1041913.png",
+  "https://cdn-icons-png.flaticon.com/512/2972/2972185.png"
+];
+
+let i = 0;
+
+setInterval(() => {
+  i++;
+  if(i >= images.length) i = 0;
+  document.getElementById("slider").src = images[i];
+}, 1500);
+
+</script>
+
+</body>
+</html> -->
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Video Animation</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+
+    #slider {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover; /* full screen fill */
+      transition: opacity 1s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+
+<img id="slider" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+
+<script>
+
+let images = [
+  "https://images.unsplash.com/photo-1517336714731-489689fd1ca8", // laptop
+  "https://images.unsplash.com/photo-1587202372775-989b5f0b1c5c", // computer
+  "https://images.unsplash.com/photo-1593784991095-a205069470b6", // tv
+  "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2"  // scooty
+];
+
+let i = 0;
+
+setInterval(() => {
+  let slider = document.getElementById("slider");
+  
+  slider.style.opacity = 0;
+
+  setTimeout(() => {
+    i = (i + 1) % images.length;
+    slider.src = images[i];
+    slider.style.opacity = 1;
+  }, 500);
+
+}, 2000);
+
+</script>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fast Image Animation</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+    }
+
+    #slider {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      transition: opacity 0.5s ease-in-out;
+    }
+  </style>
+</head>
+
+<body>
+
+<img id="slider" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+
+<script>
+
+let images = [
+  "https://images.unsplash.com/photo-1517336714731-489689fd1ca8", // Laptop
+  "https://images.unsplash.com/photo-1587202372775-989b5f0b1c5c", // Computer
+  "https://images.unsplash.com/photo-1593784991095-a205069470b6", // Smart TV
+  "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2"  // Scooty
+];
+
+let i = 0;
+
+setInterval(() => {
+  let slider = document.getElementById("slider");
+
+  slider.style.opacity = 0;
+
+  setTimeout(() => {
+    i = (i + 1) % images.length;
+    slider.src = images[i];
+    slider.style.opacity = 1;
+  }, 200); // fast fade
+}, 1000); // 1 second me change
+
+</script>
+
+</body>
+</html>

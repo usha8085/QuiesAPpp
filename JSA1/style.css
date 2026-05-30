@@ -1,0 +1,76 @@
+/* 
+body {
+    margin: 0;
+    font-family: Arial;
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.quiz-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+
+#options button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: #4CAF50;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#options button:hover {
+    transform: scale(1.05);
+}
+
+
+#result {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+.confetti {
+    width: 10px;
+    height: 10px;
+    background: red;
+    position: absolute;
+    top: 0;
+    animation: fall 3s linear;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(600px) rotate(360deg);
+    }
+}
+
+.balloon {
+    width: 40px;
+    height: 60px;
+    background: blue;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -100px;
+    animation: floatUp 5s linear;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-800px);
+    }
+}  */

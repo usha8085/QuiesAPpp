@@ -1,0 +1,213 @@
+<!-- <!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stylish Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-card">
+    <h2 id="question">Question</h2>
+
+    <div id="options"></div>
+
+    <p id="result"></p>
+</div>
+
+<script>
+    const quiz = [
+    {
+        q: "What is 5 + 5?",
+        options: ["8", "9", "10", "12"],
+        answer: "10"
+    }
+];
+
+function loadQuestion() {
+    let q = quiz[0];
+    document.getElementById("question").innerText = q.q;
+
+    let html = "";
+    q.options.forEach(opt => {
+        html += <button onclick="checkAnswer(this)">${opt}</button>;
+    });
+
+    document.getElementById("options").innerHTML = html;
+}
+function checkAnswer(btn) {
+    let correct = quiz[0].answer;
+    let result = document.getElementById("result");
+
+    if (btn.innerText === correct) {
+        result.innerHTML = "🎉 Correct!";
+        btn.style.background = "green";
+        celebrate();
+    } else {
+        result.innerHTML = "❌ Wrong!";
+        btn.style.background = "red";
+    }
+}
+
+function celebrate() {
+    // Confetti
+    for (let i = 0; i < 30; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3000);
+    }
+
+    // Balloons
+    for (let i = 0; i < 10; i++) {
+        let b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 5000);
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html> -->
+
+
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Quiz Website</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f0f0f0;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .item {
+      cursor: pointer;
+      padding: 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px gray;
+    }
+
+    img {
+      width: 100px;
+      height: 100px;
+    }
+
+    .quiz-box {
+      display: none;
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 10px gray;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Choose a Device</h1>
+
+<div class="container">
+
+  <div class="item" onclick="showQuiz('computer')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png">
+    <p>Computer</p>
+  </div>
+
+  <div class="item" onclick="showQuiz('laptop')">
+    <img src="https://cdn-icons-png.flaticon.com/512/179/179386.png">
+    <p>Laptop</p>
+  </div>
+
+  <div class="item" onclick="showQuiz('tv')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1041/1041913.png">
+    <p>TV</p>
+  </div>
+
+  <div class="item" onclick="showQuiz('scooty')">
+    <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png">
+    <p>Scooty</p>
+  </div>
+
+</div>
+
+<!-- Quiz Box -->
+<div class="quiz-box" id="quizBox">
+  <h3 id="question"></h3>
+  <div id="options"></div>
+</div>
+
+<script>
+
+function showQuiz(type) {
+  let question = "";
+  let options = [];
+
+  if (type === "computer") {
+    question = "Computer ka brain kya hota hai?";
+    options = ["CPU", "Mouse", "Keyboard"];
+  }
+
+  if (type === "laptop") {
+    question = "Laptop portable hota hai?";
+    options = ["Yes", "No"];
+  }
+
+  if (type === "tv") {
+    question = "TV kis liye use hota hai?";
+    options = ["Cooking", "Watching", "Driving"];
+  }
+
+  if (type === "scooty") {
+    question = "Scooty kis se chalti hai?";
+    options = ["Petrol", "Water", "Air"];
+  }
+
+  document.getElementById("quizBox").style.display = "block";
+  document.getElementById("question").innerText = question;
+
+  let optHTML = "";
+  options.forEach(opt => {
+    optHTML += `<button onclick="checkAnswer('${opt}')">${opt}</button>`;
+  });
+
+  document.getElementById("options").innerHTML = optHTML;
+}
+
+function checkAnswer(answer) {
+  alert("You clicked: " + answer);
+}
+
+</script>
+
+</body>
+</html>  -->

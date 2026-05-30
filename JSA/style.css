@@ -1,0 +1,62 @@
+*{
+    margin: 0%;
+    padding: 0%;
+}
+
+.JSA{
+    background-image: url(/laptop.jpg);
+    height: 120vh;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.jsa1{
+
+}
+.background{
+    background-color: rgb(84, 85, 80);
+    height: 100vh;
+    width: 100%;
+}
+.question1{
+      margin-left: 20%;
+      margin-bottom: 50px;
+    justify-content: center;
+    position: absolute;
+  top: 165%;
+  left: 15%;
+  transform: translate(-10%, -10%)
+    
+}
+.btn{
+    height: 40px;
+    width: 160px;
+    background-color:blue;
+    color: white;
+    margin-left: 25px;
+    border-radius: 50px;
+    border: 2px solid white;
+
+    &&:hover{
+        background-color: red;
+        color: black;
+        border:  2px solid black;
+    }
+}
+.Answer{
+   margin-left: 20%; 
+
+}
+.back{
+    background-color: rgb(179, 76, 106);
+    height: 400px;
+    width: 48%;
+    margin-top: 10%;
+margin-left: 25%; 
+border-radius: 50px; 
+
+&&:hover{
+    border:rgb(10, 10, 10) 2px;
+}
+}
+
